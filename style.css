@@ -1,0 +1,317 @@
+:root {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --body-bg: #060814;
+    --panel-bg: #151829;
+    --subtle-bg: #1c2034;
+    --panel-border: rgba(255, 255, 255, 0.05);
+    --text-color: #f4f5fb;
+    --text-muted: #9ea3c5;
+    --sequence-bg: rgba(255, 255, 255, 0.03);
+    --sequence-border: rgba(255, 255, 255, 0.15);
+    --control-border: rgba(255, 255, 255, 0.18);
+    --status-valid: #6dffb3;
+    --status-invalid: #ff6b6b;
+}
+
+body.app-body {
+    min-height: 100vh;
+    background-color: var(--body-bg);
+    color: var(--text-color);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+body[data-theme="light"] {
+    color-scheme: light;
+    --body-bg: #f5f6ff;
+    --panel-bg: #ffffff;
+    --subtle-bg: #f5f6ff;
+    --panel-border: rgba(0, 0, 0, 0.08);
+    --text-color: #1c2340;
+    --text-muted: #6f7493;
+    --sequence-bg: rgba(0, 0, 0, 0.03);
+    --sequence-border: rgba(0, 0, 0, 0.12);
+    --control-border: rgba(0, 0, 0, 0.15);
+}
+
+.bg-panel {
+    background-color: var(--panel-bg) !important;
+}
+
+.bg-subtle {
+    background-color: var(--subtle-bg) !important;
+}
+
+.card.bg-panel,
+.card.bg-subtle {
+    border: 1px solid var(--panel-border);
+    border-radius: 1rem;
+    color: var(--text-color);
+}
+
+.controls-card .card,
+.canvas-column .card {
+    max-height: calc(100vh - 2rem);
+    overflow: hidden;
+}
+
+.form-text,
+.text-muted,
+.form-check-label,
+.form-label,
+h1,
+h2,
+p {
+    color: inherit;
+}
+
+.form-text,
+.text-muted,
+.form-check-label {
+    color: var(--text-muted) !important;
+}
+
+.sequence-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sequence-card textarea {
+    min-height: 3rem;
+    background: var(--sequence-bg);
+    border-color: var(--sequence-border);
+    color: inherit;
+    height: auto;
+    overflow: hidden;
+    resize: none;
+}
+
+.sequence-card textarea:focus {
+    box-shadow: 0 0 0 0.25rem rgba(139, 123, 255, 0.25);
+    border-color: rgba(139, 123, 255, 0.65);
+}
+
+.sequence-card textarea.is-invalid {
+    border-color: var(--status-invalid);
+    box-shadow: 0 0 0 0.25rem rgba(255, 107, 107, 0.25);
+}
+
+.sequence-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.alg-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.alg-status-dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.alg-status.is-valid {
+    color: var(--status-valid);
+}
+
+.alg-status.is-valid .alg-status-dot {
+    background: var(--status-valid);
+}
+
+.alg-status.is-invalid {
+    color: var(--status-invalid);
+}
+
+.alg-status.is-invalid .alg-status-dot {
+    background: var(--status-invalid);
+}
+
+.form-control-color {
+    background: transparent;
+    border: 1px solid var(--control-border);
+    width: 48px;
+    height: 28px;
+    padding: 2px 4px;
+    border-radius: 0.65rem;
+    overflow: hidden;
+}
+
+.form-control,
+.form-select {
+    color: var(--text-color);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--sequence-border);
+}
+
+.form-control:focus,
+.form-select:focus {
+    color: var(--text-color);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(139, 123, 255, 0.65);
+    box-shadow: 0 0 0 0.2rem rgba(139, 123, 255, 0.25);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+.face-color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 0.5rem;
+}
+
+.render-face-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    overflow-x: auto;
+}
+
+.render-face-toggle {
+    border: 1px solid var(--sequence-border);
+    border-radius: 0.75rem;
+    padding: 0.35rem 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255, 255, 255, 0.03);
+    font-weight: 600;
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.render-face-toggle span {
+    margin: 0;
+}
+
+.moves-input-wrapper {
+    position: relative;
+    border: 1px solid var(--sequence-border);
+    border-radius: 0.5rem;
+    background: var(--sequence-bg);
+}
+
+.moves-input-wrapper:focus-within {
+    border-color: rgba(139, 123, 255, 0.65);
+    box-shadow: 0 0 0 0.25rem rgba(139, 123, 255, 0.25);
+}
+
+.moves-input-wrapper textarea {
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    position: relative;
+    z-index: 2;
+    resize: none;
+}
+
+.current-move-highlight {
+    position: absolute;
+    pointer-events: none;
+    background: rgba(139, 123, 255, 0.35);
+    border: 1px solid rgba(139, 123, 255, 0.55);
+    box-shadow: 0 0 0.35rem rgba(139, 123, 255, 0.3);
+    border-radius: 0.35rem;
+    opacity: 0;
+    z-index: 1;
+    transition: opacity 0.1s ease;
+}
+
+.current-move-highlight.is-empty {
+    opacity: 0;
+}
+
+.face-color-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.4rem 0.65rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.75rem;
+    font-weight: 600;
+    color: var(--text-color);
+    gap: 0.4rem;
+}
+
+.controls-card {
+    max-height: calc(100vh - 2rem);
+    display: flex;
+    flex-direction: column;
+}
+
+.controls-card .card-body {
+    overflow-y: auto;
+}
+
+.controls-column {
+    padding: 1.5rem;
+}
+
+.canvas-column {
+    flex: 0 0 auto;
+    width: fit-content;
+    max-width: calc(min(100%, 640px) + 3rem);
+    display: inline-flex;
+    padding: 1.5rem;
+    justify-content: flex-start;
+}
+
+.canvas-column .card {
+    width: min(100%, 640px);
+    height: min(100%, 640px);
+    padding: 0;
+    display: flex;
+    overflow: hidden;
+}
+
+canvas {
+    width: min(100%, 640px);
+    height: min(100%, 640px);
+    background: transparent;
+    border-radius: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: block;
+}
+
+.settings-actions .btn {
+    border-radius: 0.75rem;
+}
+
+.badge.text-bg-dark {
+    background-color: var(--subtle-bg) !important;
+    color: var(--text-color) !important;
+}
+
+@media (max-width: 992px) {
+    .controls-card {
+        max-height: none;
+    }
+    .controls-card .card-body {
+        overflow-y: visible;
+    }
+    .controls-column {
+        padding: 1rem;
+    }
+    .canvas-column {
+        width: 100%;
+        justify-content: center;
+        padding: 1rem;
+    }
+    .render-face-grid {
+        flex-wrap: wrap;
+    }
+}
+.controls-column {
+    padding: 1.5rem;
+}
